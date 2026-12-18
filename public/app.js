@@ -1,0 +1,3 @@
+import {screen,root,card,field,el} from './shared.js';
+screen('AI study assistant','Ask for a study plan or a practice quiz.');const c=card('Ask a question'),f=el('form'),[w,n]=field('Question'),status=el('p','','status'),answer=el('p');f.append(w,el('button','Ask assistant'));c.append(f,status,answer);root.append(c);
+f.onsubmit=async e=>{e.preventDefault();status.textContent='Thinking…';answer.textContent='';try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:n.value})});const d=await r.json();if(!r.ok)throw Error(d.error);status.textContent=d.mode;answer.textContent=d.reply}catch(x){status.textContent=x.message}};
